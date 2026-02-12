@@ -1,0 +1,12 @@
+PS C:\Users\mazha\Downloads\broken_auth_assignment-main\broken_auth_assignment-main> curl.exe -X POST http://localhost:3000/auth/login -H "Content-Type: application/json" -d "@login.json"
+{"message":"OTP sent","loginSessionId":"sb1bmn"}
+Server running at http://localhost:3000
+POST /auth/login
+[OTP] Session sb1bmn generated: 817930
+PS C:\Users\mazha\Downloads\broken_auth_assignment-main\broken_auth_assignment-main> curl.exe -c cookies.txt -X POST http://localhost:3000/auth/verify-otp -H "Content-Type: application/json" -d "@verify.json"
+{"message":"OTP verified","sessionId":"sb1bmn"}
+PS C:\Users\mazha\Downloads\broken_auth_assignment-main\broken_auth_assignment-main> curl.exe -b cookies.txt -X POST http://localhost:3000/auth/token
+{"access_token":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImNob3RhbWFqanVAZ21haWwuY29tIiwic2Vzc2lvbklkIjoic2IxYm1uIiwiaWF0IjoxNzcwOTA4MzA5LCJleHAiOjE3NzA5MDkyMDl9.N_F_68i70eIQCUhcXsLR8hkPVh2OoekZ6uQnD_2z5UA","expires_in":900}
+PS C:\Users\mazha\Downloads\broken_auth_assignment-main\broken_auth_assignment-main> curl.exe -H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImNob3RhbWFqanVAZ21haWwuY29tIiwic2Vzc2lvbklkIjoic2IxYm1uIiwiaWF0IjoxNzcwOTA4MzA5LCJleHAiOjE3NzA5MDkyMDl9.N_F_68i70eIQCUhcXsLR8hkPVh2OoekZ6uQnD_2z5UA" http://localhost:3000/protected
+{"message":"Access granted","user":{"email":"chotamajju@gmail.com","sessionId":"sb1bmn","iat":1770908309,"exp":1770909209},"success_flag":"FLAG-Y2hvdGFtYWpqdUBnbWFpbC5jb21fQ09NUExFVEVEX0FTU0lHTk1FTlQ="}
+PS C:\Users\mazha\Downloads\broken_auth_assignment-main\broken_auth_assignment-main> 
